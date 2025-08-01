@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereum Gas Fee Estimator</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .gas-tier {
+            transition: all 0.3s ease;
+        }
+        .gas-tier:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .price-card {
+            background: linear-gradient(135deg, #6f42c1 0%, #6610f2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">Ethereum Gas Estimator</h1>
+            <p class="lead text-muted">Current network gas fee predictions</p>
+            <div class="text-muted">to be updated in the next 12sec</div>
+        </div>
+      {% if messages %}
+      <div class="">
+        {% for message in messages %}
+        <div class="alert alert-warning role=alert">
+            <p>{{message}}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+        <div class="row g-4 mb-4">
+            
+            <div class="col-md-6">
+                <div class="card price-card h-100">
+                    <div class="card-body text-center py-4">
+                        <h3 class="card-title">Estimated Price (in Gwei)</h3>
+                        <div class="display-4 fw-bold mb-2">{{total_fee}} Gwei</div>
+                        <div class="fs-5">{{total_fee_eth}} ETH</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Status Card -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body text-center py-4">
+                        <h3 class="card-title">Network Status</h3>
+                        <div class="d-flex justify-content-around mt-3">
+                            <div class="mx-2">
+                                <div class="fs-1 fw-bold">{{base}}</div>
+                                <div class="text-muted">Base Fee (Gwei)</div>
+                            </div>
+                            <div>
+                                <div class="fs-1 fw-bold">{{latest_block}}</div>
+                                <div class="text-muted">Latest Block</div>
+                            </div>
+                            <div class="mx-2">
+                                <div class="fs-1 fw-bold">{{gas_ratio}}</div>
+                                <div class="text-muted">gas Used</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+<script>
+    function refresh(){
+        setTimeout(()=>{
+            location.reload();
+        });
+    }
+    setInterval(refresh,12000)
+
+</script>
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
